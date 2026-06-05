@@ -1,0 +1,10 @@
+create database shop;
+use shop;
+create table Shopping (Product_ID int primary key,Product_Name varchar(50),Price decimal(10,2));
+create table Orders (Product_ID int,Order_Status varchar(20),Shipping_Detail varchar(50));
+insert into Shopping values(1,'Laptop',55000),(2,'Mobile',25000),(3,'TV',30000),(4,'AC',45000),(5,'Smartwatch',3000);
+insert into Orders values(1,'Delivered','Chennai'),(2,'Shipped','Madurai'),(3,'Pending','Coimbatore'),(6,'Delivered','Salem'),(7,'Shipped','Trichy');
+select * from Shopping S Left Join Orders O ON S.Product_ID = O.Product_ID;
+select * from Shopping S Right Join Orders O ON S.Product_ID = O.Product_ID;
+select * from Shopping S Inner Join Orders O ON S.Product_ID = O.Product_ID;
+select * from Shopping S Left Join Orders O ON S.Product_ID = O.Product_ID UNION select * from Shopping S Right join Orders O ON S.Product_ID = O.Product_ID;
